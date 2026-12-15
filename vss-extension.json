@@ -1,0 +1,14 @@
+{
+  "manifestVersion": 1,
+  "id": "orangebeard-pipeline-summary",
+  "version": "0.1.0",
+  "name": "Orangebeard pipeline summary",
+  "publisher": "orangebeard",
+  "targets": [{ "id": "Microsoft.VisualStudio.Services" }],
+  "description": "Shows the Orangebeard test runs of a pipeline in the run summary and in a pull request comment.",
+  "categories": ["Azure Pipelines"],
+  "files": [{ "path": "task" }],
+  "contributions": [
+    { "id": "orangebeard-pipeline-summary-task", "type": "ms.vss-distributed-task.task", "targets": ["ms.vss-distributed-task.tasks"], "properties": { "name": "task" } }
+  ]
+}

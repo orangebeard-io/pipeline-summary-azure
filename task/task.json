@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Microsoft/azure-pipelines-task-lib/master/tasks.schema.json",
+  "id": "6b1a1c5e-7d0f-4f2e-9a52-0d3b6c9e4a71",
+  "name": "OrangebeardPipelineSummary",
+  "friendlyName": "Orangebeard pipeline summary",
+  "description": "Shows the Orangebeard test runs of a pipeline in the run summary and in one pull request comment.",
+  "helpMarkDown": "Never fails the pipeline because of reporting.",
+  "category": "Test",
+  "author": "Orangebeard",
+  "version": { "Major": 0, "Minor": 1, "Patch": 0 },
+  "instanceNameFormat": "Orangebeard pipeline summary",
+  "inputs": [
+    { "name": "token", "type": "string", "label": "Orangebeard token", "required": true, "helpMarkDown": "Personal access token with the LISTENER or DATA scope. Use a secret variable." },
+    { "name": "runInfoFile", "type": "string", "label": "Run info file", "required": false, "helpMarkDown": "Defaults to the ORANGEBEARD_RUN_INFO_FILE variable." },
+    { "name": "timeout", "type": "string", "label": "Timeout per run", "defaultValue": "2m", "required": false },
+    { "name": "comment", "type": "boolean", "label": "Comment on the pull request", "defaultValue": "true", "required": false },
+    { "name": "key", "type": "string", "label": "Key", "required": false, "helpMarkDown": "Tells apart several summary steps in one pipeline." },
+    { "name": "version", "type": "string", "label": "CLI version", "defaultValue": "latest", "required": false, "helpMarkDown": "Pin for reproducible pipelines." }
+  ],
+  "execution": { "Node20_1": { "target": "index.js" } }
+}
