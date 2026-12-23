@@ -32,6 +32,17 @@ function verify(buffer, expected) {
   if (actual !== expected) throw new Error('checksum mismatch');
 }
 
+// tar ships with Linux, macOS and Windows 10+. On Windows it must be the one of Windows itself, which reads zip files: the
+// tar of Git for Windows, which can come first in PATH, does not, and takes the C: of a path for a remote host.
+function tarCommand(platform = process.platform, env = process.env) {
+  if (platform !== 'win32') return 'tar';
+  return path.win32.join(env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe');
+}
+
+function extract(file, dir) {
+  execFileSync(tarCommand(), ['-xf', file, '-C', dir], { stdio: 'inherit' });
+}
+
 async function get(url) {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
@@ -56,11 +67,10 @@ async function install(dir, version, base = BASE) {
   verify(buffer, checksumFor(sums.toString('utf8'), archive));
   const file = path.join(dir, archive);
   fs.writeFileSync(file, buffer);
-  // tar ships with Linux, macOS and Windows 10+; it reads both tar.gz and zip.
-  execFileSync('tar', ['-xf', file, '-C', dir], { stdio: 'inherit' });
+  extract(file, dir);
   const bin = path.join(dir, names.os === 'windows' ? 'orangebeard-pipeline-summary.exe' : 'orangebeard-pipeline-summary');
   if (names.os !== 'windows') fs.chmodSync(bin, 0o755);
   return bin;
 }
 
-module.exports = { platformNames, archiveName, checksumFor, verify, install, resolveVersion };
+module.exports = { platformNames, archiveName, checksumFor, verify, tarCommand, extract, install, resolveVersion };
